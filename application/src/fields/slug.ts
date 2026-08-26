@@ -1,6 +1,9 @@
 import type { Field } from 'payload'
 
-const RESERVED_SLUGS = ['home']
+// 'home' is deliberately NOT reserved here: it's the internal sentinel the frontend uses
+// to identify the site root (see app/sitemap.ts and the (with-chrome)/page.tsx route), not
+// a URL path segment, and the seed script depends on being able to create that document.
+const RESERVED_SLUGS = ['admin', 'api']
 
 function slugify(value: string): string {
   return value
