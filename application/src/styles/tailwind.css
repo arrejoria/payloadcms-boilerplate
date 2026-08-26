@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@layer base {
+  * { border-color: var(--border-default); }
+  body { background: var(--bg-page); color: var(--text-primary); }
+}
