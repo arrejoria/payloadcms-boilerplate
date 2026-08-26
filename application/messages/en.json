@@ -1,0 +1,12 @@
+{
+  "header": {
+    "homeAriaLabel": "Home",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation",
+    "openMenu": "Open menu"
+  },
+  "footer": {
+    "navigation": "Footer navigation",
+    "socialNavigation": "Social media"
+  }
+}
