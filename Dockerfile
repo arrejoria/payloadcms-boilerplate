@@ -4,12 +4,16 @@ WORKDIR /app
 
 ENV COREPACK_HOME=/corepack
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+# Without a TTY, pnpm's automatic pre-script dependency status check can't ask for
+# interactive confirmation before touching node_modules and aborts instead — CI=true
+# tells it to skip that prompt, which is what pnpm's own error message recommends.
+ENV CI=true
 
-COPY application/package.json ./
+COPY application/package.json application/pnpm-workspace.yaml application/pnpm-lock.yaml ./
 
 RUN corepack enable && \
     corepack install -g pnpm@11.21.0 && \
-    pnpm install --no-frozen-lockfile
+    pnpm install --frozen-lockfile
 
 COPY application/ .
 
