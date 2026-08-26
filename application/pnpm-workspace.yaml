@@ -1,0 +1,16 @@
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+# False positives from pnpm/pnpm#10202: trust check compares across unrelated
+# major-version branches, flagging older majors published before provenance
+# attestation existed as "downgrades" from newer majors that have it.
+trustPolicyExclude:
+  - 'eslint-import-resolver-typescript@3.10.1'
+  - 'pino@9.14.0'
+  - 'semver@6.3.1'
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
